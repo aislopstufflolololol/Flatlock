@@ -1,6 +1,6 @@
 # Flatlock
 
-I couldn't find the mod I saw on Reels, so I made this in like 20 minutes. It probably has bugs. If you run into one, open an issue with a screenshot and what you were doing.
+I couldnt find the mod I saw on reels, so I made this in like 20 minutes. prolly has bugs. Thanks Sam
 
 ![Bright green heroes on both teams in the grey practice room](screenshots/heroes.png)
 
