@@ -1,5 +1,13 @@
 # Flatlock
 
+I couldn't find the mod I saw on Reels, so I made this in like 20 minutes. It probably has bugs. If you run into one, open an issue with a screenshot and what you were doing.
+
+![Bright green heroes on both teams in the grey practice room](screenshots/heroes.png)
+
+![Grey city streets with a blue zipline and a walker still in color](screenshots/street.png)
+
+## What it does
+
 A Windows palette editor for Deadlock. Preview the world and hero finishes side by side, then build a local add-on from your installed game files.
 
 - **Heroes** share one color across both teams and your own character. The default is bright green.
