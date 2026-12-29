@@ -1,0 +1,13 @@
+*.vpk
+*.ico
+*.exe
+*.py[cod]
+__pycache__/
+.venv/
+.env
+editor/history/
+palettes/
+citadel.txt
+*.log
+*.cfg
+*.vcfg*
