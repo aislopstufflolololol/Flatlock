@@ -1,7 +1,7 @@
 # Flatlock
 
 I couldnt find the mod I saw on reels, so I made this in like 20 minutes. prolly has bugs. Thanks Sam. 
-Was built to not fuck w complock so i guess use them together
+Was built to not fuck w complock so i guess use them together, or not, i don't know if it matters.
 
 ![Bright green heroes on both teams in the grey practice room](screenshots/heroes.png)
 
