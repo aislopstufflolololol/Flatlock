@@ -30,7 +30,7 @@ def world_shades(color):
 
 def editable_palette(p):
     # Keep legacy pack recognition intact. Only convert the editable copy.
-    result=validate(p)
+    result=active_palette(p)
     for key,value in result.get('finishes',{}).items():
         if value not in FINISHES:
             result['finishes'][key]='Eggshell'
@@ -64,7 +64,7 @@ class App:
         self.preview_key=None
         self.chips={};self.invalid=[]
         w.title('Flatlock')
-        w.geometry('736x680');w.resizable(False,False);w.configure(bg=BG)
+        w.geometry('736x574');w.resizable(False,False);w.configure(bg=BG)
         w.protocol('WM_DELETE_WINDOW',self.close)
         def label(parent,txt,x,y,size=10,color=FG,bold=False):
             l=tk.Label(parent,text=txt,font=('Segoe UI',size,'bold' if bold else 'normal'),bg=parent.cget('bg'),fg=color,anchor='w')
@@ -91,7 +91,7 @@ class App:
             choices.add_command(label=title,command=action)
         choices.add_separator()
         choices.add_command(label='About Flatlock',command=lambda:messagebox.showinfo('Flatlock','made in 10 minutes by Sam Altman.'))
-        left=tk.Frame(w,bg=PANEL);left.place(x=24,y=72,width=688,height=530)
+        left=tk.Frame(w,bg=PANEL);left.place(x=24,y=72,width=688,height=424)
         self.scene_key=None
         label(left,'Select a surface',13,10,11,FG,True)
         self.heading=label(left,'',444,11,10,HI,True)
@@ -129,22 +129,11 @@ class App:
         self.hero_entry.bind('<FocusIn>',lambda e:self.select('hero'))
         self.hero_hex.trace_add('write',self.edit_hero)
         self.grey_button=button(left,'Grey',165,373,91,lambda:self.hue('#808080'))
-        tk.Frame(left,bg=LINE).place(x=14,y=425,width=660,height=1)
-        self.suppress=tk.BooleanVar(w,value=self.colors.get('suppress_hit_shading',False))
-        self.hitbox=tk.Checkbutton(left,text='Suppress hit shading (experimental)',variable=self.suppress,
-            command=self.toggle_shading,bg=PANEL,fg=FG,selectcolor=BG,activebackground=PANEL,
-            activeforeground=HI,font=('Segoe UI',10,'bold'),cursor='hand2',bd=0,highlightthickness=0)
-        self.hitbox.place(x=12,y=439)
-        label(left,'If your hero disappears after smoke or abilities, turn this off and reapply.',14,472,10,SUB)
-        self.status=label(w,'',23,615,10,SUB)
+        self.status=label(w,'',23,509,10,SUB)
         self.status.configure(wraplength=314)
-        self.removebtn=button(w,'Remove from Deadlock',330,621,186,self.remove)
-        self.applybtn=button(w,'Apply to Deadlock',526,621,186,self.apply,True)
+        self.removebtn=button(w,'Remove from Deadlock',330,515,186,self.remove)
+        self.applybtn=button(w,'Apply to Deadlock',526,515,186,self.apply,True)
         self.changed();self.tick()
-    def toggle_shading(self):
-        if self.suppress.get():self.colors['suppress_hit_shading']=True
-        else:self.colors.pop('suppress_hit_shading',None)
-        self.changed()
     def select(self,k):
         self.selected=k
         self.redraw()
@@ -236,7 +225,6 @@ class App:
         self.changed()
     def set(self,p):
         self.colors=editable_palette(p)
-        self.suppress.set(self.colors.get('suppress_hit_shading',False))
         self.hero_hex.set(self.colors['hero'])
     def changed(self):
         self.notice=''

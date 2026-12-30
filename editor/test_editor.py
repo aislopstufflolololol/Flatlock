@@ -63,10 +63,15 @@ class EditorTests(unittest.TestCase):
         self.pack.write_bytes(b'CompLock')
         with self.assertRaises(ValueError):self.store.remove(ORIGINAL)
         self.assertEqual(self.pack.read_bytes(),b'CompLock')
-    def test_hit_shading(self):
+    def test_legacy_hit_shading(self):
         c=dict(DEFAULT,suppress_hit_shading=True,finishes={'hero':'Eggshell'})
-        key=self.store.apply(c,ORIGINAL)
-        self.assertEqual(self.store.current(),(key,c))
+        self.pack.write_bytes(build(c))
+        old=digest(self.pack)
+        write_json(self.store.history/(old+'.json'),c)
+        self.assertEqual(self.store.current(),(old,c))
+        key=self.store.apply(c,old)
+        self.assertNotEqual(old,key)
+        self.assertEqual(self.store.current(),(key,dict(DEFAULT,finishes={'hero':'Eggshell'})))
         self.assertEqual(self.store.apply(DEFAULT,key),ORIGINAL)
     def test_running(self):
         for states in [[True],[False,True]]:

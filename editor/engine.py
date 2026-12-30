@@ -39,6 +39,12 @@ def validate(colors):
     if styles:result['finishes']=styles
     return result
 
+def active_palette(colors):
+    # Keep the original build path for identifying and removing old packs.
+    colors=validate(colors)
+    colors.pop('suppress_hit_shading',None)
+    return colors
+
 def running():
     return any((p.info['name'] or '').lower()=='deadlock.exe' for p in psutil.process_iter(['name']))
 
@@ -103,7 +109,7 @@ class Store:
             raise ValueError('Deadlock add-ons folder unavailable.')
         if self.stamp() is None:
             last=self.history/'removed.json'
-            return None,load(last) if last.is_file() else DEFAULT.copy()
+            return None,active_palette(load(last)) if last.is_file() else DEFAULT.copy()
         if not self.target.is_file() or self.target.is_symlink() or self.target.stat().st_nlink!=1:
             raise ValueError('Linked or invalid pack. Changes blocked.')
         key=digest(self.target)
@@ -114,7 +120,7 @@ class Store:
         if sha256(build(colors)).hexdigest()!=key and sha256(build(colors,legacy=True)).hexdigest()!=key:raise ValueError('Saved pack does not match its palette.')
         return key,colors
     def apply(self,colors,expected):
-        colors=validate(colors)
+        colors=active_palette(colors)
         if self.busy():raise ValueError('Close Deadlock before applying.')
         key,old=self.current()
         if key!=expected:raise ValueError('Installed pack changed. Reopen the editor.')

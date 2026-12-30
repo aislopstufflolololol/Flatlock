@@ -13,10 +13,9 @@ with tempfile.TemporaryDirectory() as tmp:
     w.update_idletasks()
     assert set(app.chips)=={'hero','world'}
     assert app.colors==DEFAULT
-    app.hitbox.invoke()
-    assert app.colors['suppress_hit_shading']
-    app.set(DEFAULT)
-    assert not app.suppress.get()
+    assert not hasattr(app,'hitbox')
+    app.set(dict(DEFAULT,suppress_hit_shading=True))
+    assert app.colors==DEFAULT
     assert app.preview.place_info() and app.sphere.place_info()
     points={}
     for y in range(3,238,4):
@@ -51,7 +50,6 @@ with tempfile.TemporaryDirectory() as tmp:
     app.hero_hex.set('#6499AB')
     app.hue('#CC5500')
     app.options['world']['Eggshell'].invoke()
-    app.hitbox.invoke()
     print('World hue, neutral reset, scene picking and separate finishes passed')
     def click(btn):
         assert str(btn['state'])=='normal'

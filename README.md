@@ -20,7 +20,7 @@ A Windows palette editor for Deadlock. Preview the world and hero finishes side 
 
 If asked, select the `Deadlock/game/citadel` folder containing `pak01_dir.vpk`. First launch builds the reference packs locally. The standalone app keeps these and your history in `%LOCALAPPDATA%\Flatlock`. Use **Apply to Deadlock** when ready.
 
-**Known issue** — Your own hero may stay invisible after smoke or certain abilities. The trigger is unconfirmed. Try turning off **Suppress hit shading**, applying again with the game closed, and retesting. The hit shadow may return.
+**Upgrading from the first release** — If you enabled experimental hit-shading suppression, close Deadlock and apply your palette again. Flatlock now keeps the game's normal hit shading, even with older palettes. This may help if your hero disappeared after smoke or abilities, but the cause is unconfirmed.
 
 ## Running from source
 
