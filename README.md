@@ -14,7 +14,15 @@ A Windows palette editor for Deadlock. Preview the world and hero finishes side 
 - **World** uses one tint while preserving the lightness of the individual grey shades for roads, walls, props and other surfaces.
 - **Finishes** include Flat, Matte and Eggshell, selected separately for heroes and the world.
 
-## Setup
+## Windows download
+
+[Download Flatlock.exe](https://github.com/aislopstufflolololol/Flatlock/releases/latest/download/Flatlock.exe) and run it with Deadlock closed. This unsigned build includes Python. It needs an existing add-ons setup such as CompLock.
+
+If asked, select the `Deadlock/game/citadel` folder containing `pak01_dir.vpk`. First launch builds the reference packs locally. The standalone app keeps these and your history in `%LOCALAPPDATA%\Flatlock`. Use **Apply to Deadlock** when ready.
+
+**Known issue** — Your own hero may stay invisible after smoke or certain abilities. The trigger is unconfirmed. Try turning off **Suppress hit shading**, applying again with the game closed, and retesting. The hit shadow may return.
+
+## Running from source
 
 Use Windows, Python 3.12 with Tk, and an existing Deadlock add-on setup such as CompLock. The game must already load `citadel/addons` before the base content. Flatlock leaves the game's search paths alone.
 
@@ -52,7 +60,7 @@ For an optional double-click launcher, run
 
 Close Deadlock before applying or removing changes. Flatlock manages only `addons/pak05_dir.vpk`. It refuses to replace an unrecognized file. Overlapping assets can take priority over other packs even though their files remain unchanged.
 
-Keep the local `editor/history` folder with your installation. It identifies custom packs and stores previous settings. Use **Remove** in the original editor before switching to a fresh copy. Save any palettes you want to keep through the Palette menu.
+For source builds, keep the local `editor/history` folder with your installation. It identifies custom packs and stores previous settings. Use **Remove** in the original editor before switching to a fresh copy. Save any palettes you want to keep through the Palette menu.
 
 ## Tests
 
@@ -64,3 +72,7 @@ After preparation, run both checks. They use temporary pack locations. The secon
 ```
 
 This independent project ships source and material mappings. Game archives and CompLock are excluded.
+
+## Building the standalone EXE
+
+Activate the Python 3.12 virtual environment above, install `pyinstaller==6.22.3`, then run `.\build.ps1`. The result is `dist\Flatlock.exe`.

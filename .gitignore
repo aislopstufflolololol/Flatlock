@@ -11,3 +11,6 @@ citadel.txt
 *.log
 *.cfg
 *.vcfg*
+dist/
+build/
+*.spec

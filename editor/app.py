@@ -135,7 +135,7 @@ class App:
             command=self.toggle_shading,bg=PANEL,fg=FG,selectcolor=BG,activebackground=PANEL,
             activeforeground=HI,font=('Segoe UI',10,'bold'),cursor='hand2',bd=0,highlightthickness=0)
         self.hitbox.place(x=12,y=439)
-        label(left,'May hide other status effects on heroes.',14,472,10,SUB)
+        label(left,'If your hero disappears after smoke or abilities, turn this off and reapply.',14,472,10,SUB)
         self.status=label(w,'',23,615,10,SUB)
         self.status.configure(wraplength=314)
         self.removebtn=button(w,'Remove from Deadlock',330,621,186,self.remove)
@@ -294,7 +294,7 @@ class App:
         if not f:return
         try:
             p=Path(f).resolve()
-            if p.suffix.lower()!='.json' or p.is_relative_to(HERE) or p.is_relative_to(TARGET.parents[2]) or p.parent==ROOT:raise ValueError('Choose a JSON file in the palettes folder or another personal folder.')
+            if p.suffix.lower()!='.json' or p.is_relative_to(HERE) or p.is_relative_to(HISTORY) or p.is_relative_to(TARGET.parents[2]) or p.parent==ROOT:raise ValueError('Choose a JSON file in the palettes folder or another personal folder.')
             write_json(p,self.colors)
         except Exception as e:messagebox.showerror('Cannot save palette',str(e))
     def remove(self):

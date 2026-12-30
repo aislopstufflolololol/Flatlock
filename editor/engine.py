@@ -1,7 +1,10 @@
 import json, os, re, tempfile, psutil
 from pack import Path,sha256,md5,tint,lit,finish,hero_proxy,SURFACES,index,read,archive
 HERE=Path(__file__).resolve().parent
-ROOT=HERE.parent
+import sys
+FROZEN=getattr(sys,'frozen',False)
+ROOT=Path(os.environ['LOCALAPPDATA'])/'Flatlock' if FROZEN else HERE.parent
+HISTORY=ROOT/'history' if FROZEN else HERE/'history'
 BASE=ROOT/'neutral-default.vpk'
 ORIGINAL='f86f8fb8479400c76ae16ba864300c159748e9379c7e6bd6bf9dc2c0894f2090'
 LEGACY_BASE=ROOT/'flatlock-v4.vpk'
@@ -85,7 +88,7 @@ def verify(path,colors):
             raise ValueError('Unrelated entry changed')
 
 class Store:
-    def __init__(self,target=TARGET,history=HERE/'history',busy=running):
+    def __init__(self,target=TARGET,history=HISTORY,busy=running):
         self.target=target
         self.history=history
         self.busy=busy
